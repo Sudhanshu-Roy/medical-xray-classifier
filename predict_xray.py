@@ -43,7 +43,7 @@ class XRayCNN(nn.Module):
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 model = XRayCNN().to(device)
-model.load_state_dict(torch.load(r"C:\Users\royso\OneDrive\Documents\medical-xray-classifier\model\xray_cnn_best.pt", map_location=device))
+model.load_state_dict(torch.load(r"model/xray_cnn_best.pt", map_location=device))
 model.eval()
 
 transform = transforms.Compose([
