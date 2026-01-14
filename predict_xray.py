@@ -35,7 +35,7 @@ class XRayCNN(nn.Module):
 
     def forward(self, x):
         x = self.features(x)
-        x = x.view(x.size(0), -1) # Flatten the tensor
+        x = x.view(x.size(0), -1) 
         x = self.classifier(x)
         return x
 
@@ -43,7 +43,7 @@ class XRayCNN(nn.Module):
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 model = XRayCNN().to(device)
-model.load_state_dict(torch.load(r"model/xray_cnn_best.pt", map_location=device))
+model.load_state_dict(torch.load("model/xray_cnn_best.pt", map_location=device))
 model.eval()
 
 transform = transforms.Compose([
