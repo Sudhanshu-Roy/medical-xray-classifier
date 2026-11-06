@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chest X-Ray Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="boot" class="boot" role="status" aria-live="polite">
+      <h1>Chest X-Ray Screening</h1>
+      <p>Loading application</p>
+      <div class="boot-line" aria-hidden="true"><span></span></div>
+      <p id="boot-note" class="boot-note" hidden>The model is starting. It can take few minutes.</p>
+    </div>
+
+    <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Research model</p>
+          <strong>Chest film screen</strong>
+        </div>
+      </div>
+      <p class="top-note">Normal or pneumonia, from one frontal chest X-ray.</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Read a chest X-ray for pneumonia.</h1>
+        <p>
+          Upload a frontal chest radiograph. The model returns a screening label
+          and how strongly it leans toward normal or pneumonia.
+        </p>
+        <p class="disclaimer">
+          This is a research demonstration, not a medical device. It must not be
+          used to diagnose, rule out, or treat any condition.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Screening">
+        <form id="screen-form">
+          <label class="dropzone" id="dropzone">
+            <input id="file" type="file" accept="image/png,image/jpeg,image/webp" />
+            <span class="drop-kicker">Film</span>
+            <span class="drop-title">Drop a chest X-ray here</span>
+            <span class="drop-copy">PNG, JPEG, or WebP, up to 8 MB.</span>
+          </label>
+          <label class="sample-picker">
+            <span class="drop-kicker">Test films</span>
+            <select id="samples">
+              <option value="">Choose a test film</option>
+              <option value="/samples/normal-1.jpeg" data-name="normal-1.jpeg">Normal</option>
+              <option value="/samples/normal-2.jpeg" data-name="normal-2.jpeg">Normal</option>
+              <option value="/samples/pneumonia-1.jpeg" data-name="pneumonia-1.jpeg">Pneumonia</option>
+              <option value="/samples/pneumonia-2.jpeg" data-name="pneumonia-2.jpeg">Pneumonia</option>
+            </select>
+          </label>
+          <button id="submit" type="submit" disabled>Screen this film</button>
+        </form>
+
+        <div class="stage" id="stage">
+          <figure class="preview" id="preview" hidden>
+            <img id="preview-image" alt="Selected chest X-ray" />
+            <figcaption id="file-name"></figcaption>
+          </figure>
+          <div class="result" id="result" aria-live="polite">
+            <p class="result-kicker">Waiting for a film</p>
+            <p class="result-copy">The screening result will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

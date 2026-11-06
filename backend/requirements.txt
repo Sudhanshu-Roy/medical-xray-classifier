@@ -1,0 +1,9 @@
+# CPU wheels only. The +cpu builds are not on PyPI, so this index is required.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20
+pillow==11.3.0
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
